@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+opencv-python-headless
+numpy
+music21
+pretty_midi
+scipy
