@@ -1,0 +1,22 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    python3 python3-pip wget default-jre tesseract-ocr \ 
+    libgl1-mesa-glx ligglib2.0-0 && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN wget -q https://github.com/Audiveris/audiveris/releases/download/5.3.1/Audiveris-5.3.1-ubuntu22.04-x86_64.deb -O /tmp/audiveris.deb && \
+    dpkg -i /tmp/audiveris.deb || apt-get install -f -y && \
+    rm/tmp/audiveris.deb
+
+
+WORKDIR /app 
+COPY requirements.txt
+RUN pip3 install --no-cache-dir -r requirments.txt
+
+COPY main.py
+
+EXPOSE 8000
+CMD["uvicorn","main:app","--host","0.0.0.0","--port","8000"]
